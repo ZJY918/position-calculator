@@ -14,172 +14,19 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<style>
-:root {
-  color-scheme: light dark;
-  --surface: #F7F7F8;
-  --surface-muted: #EFEFF2;
-  --text: #171717;
-  --text-muted: #52525B;
-  --border: rgba(23, 23, 23, 0.12);
-  --brand: #0FDC78;
-  --brand-text: #004D26;
-  --danger: #E8463A;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --surface: #171717;
-    --surface-muted: #262626;
-    --text: #E5E5E5;
-    --text-muted: #A1A1AA;
-    --border: rgba(229, 229, 229, 0.12);
-    --brand: #32F08C;
-    --brand-text: #E5FFF2;
-  }
-}
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body { margin: 0; padding: 0; }
-body {
-  background: var(--surface);
-  color: var(--text);
-  font: 400 15px/22px "SF Pro Text", "PingFang SC", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  min-height: 100dvh;
-}
-.app {
-  max-width: 480px;
-  margin: 0 auto;
-  padding: calc(env(safe-area-inset-top, 0px) + 20px) 20px calc(env(safe-area-inset-bottom, 0px) + 32px);
-}
-.head {
-  text-align: center;
-  margin-bottom: 20px;
-}
-.title {
-  font: 600 20px/28px "SF Pro Text", "PingFang SC", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  margin: 0;
-}
-.dir {
-  font: 500 13px/18px "SF Pro Text", "PingFang SC", system-ui, sans-serif;
-  color: var(--text-muted);
-  background: var(--surface-muted);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 4px 12px;
-  white-space: nowrap;
-}
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-.grid .span2 { grid-column: 1 / -1; }
-.field label {
-  display: block;
-  font-size: 13px;
-  line-height: 18px;
-  color: var(--text-muted);
-  margin-bottom: 4px;
-}
-.inp {
-  width: 100%;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 10px 12px;
-  font: 500 16px/22px "SF Pro Text", "PingFang SC", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-variant-numeric: tabular-nums;
-  color: var(--text);
-  appearance: none;
-}
-.inp:focus { outline: none; border-color: var(--brand); }
-.inp::placeholder { color: var(--text-muted); opacity: .6; }
-.chips {
-  display: flex;
-  gap: 8px;
-  margin-top: 12px;
-}
-.chip {
-  flex: 1;
-  background: var(--surface-muted);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 6px 0;
-  font: 500 13px/18px "SF Pro Text", "PingFang SC", system-ui, sans-serif;
-  color: var(--text-muted);
-  cursor: pointer;
-  transition: background .12s ease, color .12s ease, border-color .12s ease;
-}
-.chip.active {
-  background: var(--brand);
-  border-color: var(--brand);
-  color: #004D26;
-  font-weight: 600;
-}
-.res {
-  background: var(--surface-muted);
-  border-radius: 12px;
-  padding: 16px;
-  margin-top: 20px;
-}
-.res-head {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  margin-bottom: 16px;
-}
-.res-head .kpilabel { justify-self: start; }
-.res-head .dir { justify-self: center; }
-.res-head .copy { justify-self: end; }
-.kpilabel {
-  font: 500 13px/18px "SF Pro Text", "PingFang SC", system-ui, sans-serif;
-  color: var(--text-muted);
-  background: var(--surface-muted);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 4px 12px;
-  white-space: nowrap;
-}
-.copy {
-  background: transparent;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 4px 12px;
-  font: 500 13px/18px "SF Pro Text", "PingFang SC", system-ui, sans-serif;
-  color: var(--text-muted);
-  cursor: pointer;
-  transition: color .12s ease, border-color .12s ease;
-}
-.copy:active { color: var(--brand-text); border-color: var(--brand); }
-.rrows { margin-top: 0; }
-.rrow {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  padding: 8px 0;
-}
-.rrow + .rrow { border-top: 1px solid var(--border); }
-.rrow[hidden] { display: none; }
-.rlabel {
-  font-size: 13px;
-  line-height: 18px;
-  color: var(--text-muted);
-  white-space: nowrap;
-}
-.rval {
-  font: 500 14px/20px "SF Pro Text", "PingFang SC", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-  word-break: break-all;
-}
-.rval.loss { color: var(--danger); }
-</style>
+<link rel="stylesheet" href="style.css">
+<script defer src="calculator.js"></script>
+<script defer src="app.js"></script>
 </head>
 <body>
 <main class="app">
-  <div class="head">
-    <h1 class="title">合约仓位计算器</h1>
-  </div>
+  <header>
+    <h1>合约仓位计算器</h1>
+    <button type="button" id="clearBtn">
+      <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>
+      清空价格
+    </button>
+  </header>
 
   <div class="grid">
     <div class="field">
@@ -188,7 +35,7 @@ body {
     </div>
     <div class="field">
       <label for="risk">单笔风险 (%)</label>
-      <input class="inp" id="risk" type="number" inputmode="decimal" min="0" step="any" placeholder="1">
+      <input class="inp" id="risk" type="number" max="100" inputmode="decimal" min="0" step="any" placeholder="1">
     </div>
     <div class="field">
       <label for="entry">入场价</label>
@@ -200,7 +47,7 @@ body {
     </div>
     <div class="field">
       <label for="lev">杠杆（选填）</label>
-      <input class="inp" id="lev" type="number" inputmode="decimal" min="0" step="any" value="10" placeholder="10">
+      <input class="inp" id="lev" type="number" inputmode="decimal" min="1" step="any" value="10" placeholder="10">
     </div>
     <div class="field">
       <label for="tp">止盈价（选填）</label>
@@ -208,7 +55,7 @@ body {
     </div>
   </div>
 
-  <div class="chips" id="chips">
+  <div class="chips" id="chips" role="group" aria-label="快捷设置单笔风险">
     <button class="chip" type="button" data-risk="0.5">0.5%</button>
     <button class="chip" type="button" data-risk="1">1%</button>
     <button class="chip" type="button" data-risk="2">2%</button>
@@ -216,184 +63,48 @@ body {
     <button class="chip" type="button" data-risk="10">10%</button>
   </div>
 
-  <div class="res">
-    <div class="res-head">
-      <div class="kpilabel">最大仓位</div>
-      <div class="dir" id="dir">—</div>
-      <button class="copy" type="button" id="copyBtn">复制结果</button>
-    </div>
-    <div class="rrows">
-      <div class="rrow"><span class="rlabel">保证金</span><span class="rval"><span id="margin">—</span> USDT</span></div>
-      <div class="rrow"><span class="rlabel">仓位价值</span><span class="rval"><span id="value">—</span> USDT</span></div>
-      <div class="rrow"><span class="rlabel">止损亏损</span><span class="rval loss"><span id="loss">—</span> USDT</span></div>
-      <div class="rrow"><span class="rlabel">实际杠杆</span><span class="rval" id="efflev">—</span></div>
-      <div class="rrow" id="tpProfitRow" hidden><span class="rlabel">止盈收益</span><span class="rval"><span id="tpprofit">—</span> USDT</span></div>
-      <div class="rrow"><span class="rlabel">预估爆仓价（逐仓）</span><span class="rval" id="liq">—</span></div>
-      <div class="rrow" id="tpRoiRow" hidden><span class="rlabel">止盈 ROI / 盈亏比</span><span class="rval" id="tproi">—</span></div>
-    </div>
+  <div id="warnings" aria-live="polite">
+    <details id="marginWarning" hidden>
+      <summary><strong>保证金不足</strong><span id="marginReason"></span></summary>
+      <p id="marginDetail"></p>
+    </details>
+    <details id="stopWarning" hidden>
+      <summary><strong>可能先爆仓，再触及止损价</strong><span id="stopReason"></span></summary>
+      <p id="stopDetail"></p>
+    </details>
   </div>
+
+  <section class="res" aria-label="计算结果">
+    <div class="res-head">
+      <span id="valueLabel">仓位价值</span>
+      <span id="dir" hidden></span>
+      <button type="button" id="copyBtn" disabled>
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+          <rect x="8" y="8" width="13" height="13" rx="2.5"/>
+          <path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/>
+        </svg>
+        <span id="copyLabel" role="status">复制结果</span>
+      </button>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      <div class="position"><b id="value">—</b> USDT</div>
+      <div class="pair">
+        <div><span>持仓数量</span><b id="size">—</b></div>
+        <div><span>所需保证金</span><b id="margin">—</b></div>
+      </div>
+    </div>
+    <div class="row">
+      <span>止损亏损 <small id="stopRate"></small></span><b class="loss" id="loss">—</b>
+    </div>
+    <div class="row" id="tpProfitRow" hidden>
+      <span>止盈收益 <small id="tpRate"></small></span><b class="profit" id="tpprofit">—</b>
+    </div>
+    <div class="row"><span>实际杠杆</span><b id="efflev">—</b></div>
+    <div class="row"><span>预估爆仓价（逐仓）</span><b id="liq">—</b></div>
+    <div class="row" id="tpRoiRow" hidden>
+      <span id="roiLabel">保证金 ROI / 盈亏比</span><b id="tproi">—</b>
+    </div>
+  </section>
 </main>
-
-<script>
-(function () {
-  'use strict';
-  var $ = function (id) { return document.getElementById(id); };
-  var ids = ['capital', 'risk', 'entry', 'stop', 'lev', 'tp'];
-  var SYMBOL = 'BTC';
-  var STORE_KEY = 'poscalc_v1';
-
-  function num(id) {
-    var n = parseFloat($(id).value);
-    return isFinite(n) ? n : NaN;
-  }
-  function fmt(n, d) {
-    return n.toLocaleString('zh-CN', { minimumFractionDigits: d, maximumFractionDigits: d });
-  }
-  function fmtPrice(n) {
-    if (n >= 1) return fmt(n, 2);
-    return parseFloat(n.toFixed(6)).toString();
-  }
-  function set(id, text) { $(id).textContent = text; }
-
-  function calc() {
-    var capital = num('capital'), risk = num('risk'),
-        entry = num('entry'), stop = num('stop'),
-        lev = num('lev'), tp = num('tp');
-    var symbol = SYMBOL;
-
-    var ok = isFinite(capital) && capital > 0 &&
-             isFinite(risk) && risk > 0 &&
-             isFinite(entry) && entry > 0 &&
-             isFinite(stop) && stop > 0;
-
-    var dirBadge = $('dir');
-    if (!ok || entry === stop) {
-      dirBadge.textContent = '—';
-      ['value', 'margin', 'loss', 'efflev', 'liq'].forEach(function (k) { set(k, '—'); });
-      $('tpProfitRow').hidden = true;
-      $('tpRoiRow').hidden = true;
-      save();
-      return;
-    }
-
-    var isLong = stop < entry;
-    dirBadge.textContent = isLong ? '做多 ' + symbol : '做空 ' + symbol;
-
-    var loss = capital * risk / 100;
-    var size = loss / Math.abs(entry - stop);
-    var value = size * entry;
-
-    set('loss', fmt(loss, 2));
-    set('value', fmt(value, 2));
-
-    if (isFinite(lev) && lev >= 1) {
-      set('margin', fmt(value / lev, 2));
-      set('liq', lev > 1 ? fmtPrice(entry * (isLong ? 1 - 1 / lev : 1 + 1 / lev)) : '—');
-    } else {
-      set('margin', '—');
-      set('liq', '—');
-    }
-    set('efflev', (value / capital).toFixed(2) + 'x');
-
-    var tpValid = isFinite(tp) && tp > 0 && tp !== entry &&
-      (isLong ? tp > entry : tp < entry);
-    if (tpValid) {
-      var profit = size * Math.abs(tp - entry);
-      $('tpProfitRow').hidden = false;
-      $('tpRoiRow').hidden = false;
-      set('tpprofit', fmt(profit, 2));
-      var roiText = isFinite(lev) && lev >= 1
-        ? (profit / (value / lev) * 100).toFixed(1) + '%'
-        : (profit / value * 100).toFixed(1) + '%';
-      set('tproi', roiText + ' / ' + (profit / loss).toFixed(2));
-    } else {
-      $('tpProfitRow').hidden = true;
-      $('tpRoiRow').hidden = true;
-    }
-    save();
-  }
-
-  function save() {
-    var data = {};
-    ids.forEach(function (id) { data[id] = $(id).value; });
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch (e) {}
-  }
-
-  function load() {
-    var raw = null;
-    try { raw = localStorage.getItem(STORE_KEY); } catch (e) {}
-    if (!raw) return;
-    try {
-      var data = JSON.parse(raw);
-      ids.forEach(function (id) {
-        if (typeof data[id] === 'string') $(id).value = data[id];
-      });
-    } catch (e) {}
-  }
-
-  function markChips() {
-    var risk = $('risk').value;
-    document.querySelectorAll('.chip').forEach(function (chip) {
-      chip.classList.toggle('active', chip.getAttribute('data-risk') === risk);
-    });
-  }
-
-  document.getElementById('chips').addEventListener('click', function (e) {
-    var chip = e.target.closest('.chip');
-    if (!chip) return;
-    $('risk').value = chip.getAttribute('data-risk');
-    markChips();
-    calc();
-  });
-
-  ids.forEach(function (id) {
-    $(id).addEventListener('input', function () { markChips(); calc(); });
-  });
-
-  $('copyBtn').addEventListener('click', function () {
-    var lines = [];
-    var dir = $('dir').textContent;
-    if (dir === '—') { lines.push('请先填写完整的计算参数'); }
-    else {
-      lines.push(dir + '｜入场 ' + fmtPrice(num('entry')) + '｜止损 ' + fmtPrice(num('stop')));
-      lines.push('最大仓位价值 ' + $('value').textContent + ' USDT');
-      lines.push('止损亏损 ' + $('loss').textContent + ' USDT');
-      if ($('margin').textContent !== '—') lines.push('保证金 ' + $('margin').textContent + ' USDT｜爆仓价 ' + $('liq').textContent);
-      if (!$('tpRoiRow').hidden) lines.push('止盈收益 ' + $('tpprofit').textContent + ' USDT｜盈亏比 ' + $('tproi').textContent.split(' / ')[1]);
-    }
-    var text = lines.join('\n');
-    function fallbackCopy() {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch (e) {}
-      document.body.removeChild(ta);
-      done();
-    }
-    function done() {
-      var btn = $('copyBtn');
-      var old = btn.textContent;
-      btn.textContent = '已复制';
-      setTimeout(function () { btn.textContent = old; }, 1500);
-    }
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(done, fallbackCopy);
-    } else {
-      fallbackCopy();
-    }
-  });
-
-  load();
-  markChips();
-  calc();
-
-  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-    navigator.serviceWorker.register('sw.js').catch(function () {});
-  }
-})();
-</script>
 </body>
 </html>
